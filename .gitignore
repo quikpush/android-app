@@ -1,0 +1,22 @@
+# Gradle and build output
+.gradle/
+build/
+/captures
+.externalNativeBuild
+.cxx
+/.kotlin
+
+# IDE
+*.iml
+/.idea
+
+# Local configuration
+local.properties
+.DS_Store
+
+# Firebase client configuration is per project and not committed (see README).
+app/google-services.json
+
+# Signing
+*.jks
+*.keystore
