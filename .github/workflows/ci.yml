@@ -3,7 +3,7 @@
 #   build    unit tests, Android lint and the debug and release APKs
 #   CI       one result for branch protection to require
 #
-# Firebase configuration (app/google-services.json) is not in the repository. Pushes to main and
+# Firebase configuration (app/google-services.json) is not in the repository. Pushes to master and
 # manual runs write it from the GOOGLE_SERVICES_JSON secret and build with Firebase; a missing
 # secret fails the run. Pull requests build with -Pquikpush.skipFirebase, because GitHub does not
 # pass secrets to workflows triggered from forks.
@@ -12,13 +12,13 @@ name: CI
 on:
   push:
     branches:
-      - main
+      - master
   pull_request:
     branches:
-      - main
+      - master
   workflow_dispatch:
 
-# A new push to a pull request cancels its previous run. Runs on main always finish.
+# A new push to a pull request cancels its previous run. Runs on master always finish.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
