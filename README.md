@@ -57,7 +57,15 @@ release builds share the application id, so only one of them can be installed at
 Without the file, debug builds still build and run, but no device token is issued and a
 banner says so. Release builds fail without it, because such an app could never receive a
 push. `-Pquikpush.skipFirebase` builds without Firebase on purpose, even when the file is
-present; CI uses it.
+present.
+
+CI writes the file from the repository secret `GOOGLE_SERVICES_JSON` on pushes to `main` and
+manual runs, and fails if the secret is missing. Pull requests build with
+`-Pquikpush.skipFirebase`, because GitHub does not pass secrets to forks. To set the secret:
+
+```powershell
+gh secret set GOOGLE_SERVICES_JSON --repo quikpush/android-app --body (Get-Content app\google-services.json -Raw)
+```
 
 ### Server URLs
 
@@ -67,9 +75,9 @@ emulator). Override any of them in `local.properties` or with `-P`:
 
 ```properties
 quikpush.debug.pushServerUrl=http://192.168.1.10:8080
-quikpush.debug.authServerUrl=http://192.168.1.10:8081
-quikpush.release.pushServerUrl=https://push.example.com
-quikpush.release.authServerUrl=https://auth.example.com
+quikpush.debug.authServerUrl=http://192.168.1.10:8080
+quikpush.release.pushServerUrl=https://api.example.com
+quikpush.release.authServerUrl=https://api.example.com
 ```
 
 ### Trying it without a server

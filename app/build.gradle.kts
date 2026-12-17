@@ -72,8 +72,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            buildConfigField("String", "PUSH_SERVER_URL", serverUrl("quikpush.release.pushServerUrl", "https://push.quikpush.com"))
-            buildConfigField("String", "AUTH_SERVER_URL", serverUrl("quikpush.release.authServerUrl", "https://auth.quikpush.com"))
+            buildConfigField("String", "PUSH_SERVER_URL", serverUrl("quikpush.release.pushServerUrl", "https://api.quikpu.sh"))
+            buildConfigField("String", "AUTH_SERVER_URL", serverUrl("quikpush.release.authServerUrl", "https://api.quikpu.sh"))
         }
     }
     compileOptions {
