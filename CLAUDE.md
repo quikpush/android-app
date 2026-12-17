@@ -32,7 +32,7 @@ QuikPush for Android receives push messages from the QuikPush push server (FCM d
 ./gradlew assembleDebug
 ./gradlew testDebugUnitTest lintDebug
 ```
-compileSdk is 36.1 with AGP 9.0.1; libraries are pinned to the newest versions that still compile against 36 (newer AndroidX and OkHttp need compileSdk 37 and AGP 9.1). Without `app/google-services.json`, or with `-Pquikpush.skipFirebase`, the app builds without Firebase. Debug builds accept fake pushes over adb (README).
+compileSdk is 36.1 with AGP 9.0.1; libraries are pinned to the newest versions that still compile against 36 (newer AndroidX and OkHttp need compileSdk 37 and AGP 9.1). Without `app/google-services.json` debug builds work without Firebase, but release builds fail unless `-Pquikpush.skipFirebase` is passed (CI does). Debug builds accept fake pushes over adb (README).
 
 ## Git
 - Branches: `feat/<topic>`, `fix/<topic>`, `hotfix/<topic>`, `docs/<topic>` (documentation only), created from `main`.

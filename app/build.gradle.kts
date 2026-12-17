@@ -9,11 +9,23 @@ plugins {
 }
 
 // Push notifications need Firebase: the plugin is applied only when the google-services.json of the Firebase project,
-// with the Android app com.quikpush.android, has been placed in this directory (it is not committed). Without it the app
-// still builds and runs, but no device token is issued. -Pquikpush.skipFirebase builds without it anyway (CI).
-if (file("google-services.json").exists() && !project.hasProperty("quikpush.skipFirebase"))
+// with the Android app com.quikpush.android, has been placed in this directory (it is not committed). Without it a debug
+// build still builds and runs, but no device token is issued. A release build without it could never receive a push,
+// so it fails unless -Pquikpush.skipFirebase says that is intended (CI).
+val hasFirebaseConfig: Boolean = file("google-services.json").exists()
+val isFirebaseSkipped: Boolean = project.hasProperty("quikpush.skipFirebase")
+if (hasFirebaseConfig && !isFirebaseSkipped)
 {
     apply(plugin = "com.google.gms.google-services")
+}
+
+if (!hasFirebaseConfig && !isFirebaseSkipped)
+{
+    val missingConfigMessage: String = "app/google-services.json is missing, so this release build could not receive pushes. " +
+        "Add it (see README), or pass -Pquikpush.skipFirebase to build without Firebase on purpose."
+    tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+        doFirst { throw GradleException(missingConfigMessage) }
+    }
 }
 
 // Server URLs are build configuration (ADR 0003). They are read from Gradle properties or local.properties so a

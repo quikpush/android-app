@@ -52,8 +52,12 @@ You need JDK 17 or later and the Android SDK with platform 36.1.
 
 Push needs the Firebase project `quikpush`. Download its `google-services.json`, which has the
 Android app `com.quikpush.android`, and put it in `app/`. It is not committed. Debug and
-release builds share the application id, so only one of them can be installed at a time. Without it the app builds and runs, but no device token is issued and a banner
-says so. `-Pquikpush.skipFirebase` builds without it even when the file is present.
+release builds share the application id, so only one of them can be installed at a time.
+
+Without the file, debug builds still build and run, but no device token is issued and a
+banner says so. Release builds fail without it, because such an app could never receive a
+push. `-Pquikpush.skipFirebase` builds without Firebase on purpose, even when the file is
+present; CI uses it.
 
 ### Server URLs
 
