@@ -50,9 +50,9 @@ You need JDK 17 or later and the Android SDK with platform 36.1.
 
 ### Firebase
 
-Push needs a Firebase project. Download its `google-services.json` with Android apps
-`com.quikpush.android` and `com.quikpush.android.debug`, and put it in `app/`. It is not
-committed. Without it the app builds and runs, but no device token is issued and a banner
+Push needs the Firebase project `quikpush`. Download its `google-services.json`, which has the
+Android app `com.quikpush.android`, and put it in `app/`. It is not committed. Debug and
+release builds share the application id, so only one of them can be installed at a time. Without it the app builds and runs, but no device token is issued and a banner
 says so. `-Pquikpush.skipFirebase` builds without it even when the file is present.
 
 ### Server URLs
@@ -74,7 +74,7 @@ Debug builds have a receiver that feeds a fake push through the same code as FCM
 string extra becomes a data key:
 
 ```bash
-adb shell am broadcast -n com.quikpush.android.debug/com.quikpush.android.debug.DebugPushReceiver \
+adb shell am broadcast -n com.quikpush.android/com.quikpush.android.debug.DebugPushReceiver \
     --es title "Disk almost full" --es message "**/var** is at 91%" --es priority 4 --es channel servers
 ```
 

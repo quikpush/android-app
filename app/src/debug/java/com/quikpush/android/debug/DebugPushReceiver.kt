@@ -18,7 +18,7 @@ import javax.inject.Inject
  * @brief Debug builds only: feeds a fake push message through the same path as FCM, so the app can be tried without
  * Firebase or a server. Every string extra becomes a data key:
  *
- * `adb shell am broadcast -n com.quikpush.android.debug/com.quikpush.android.debug.DebugPushReceiver --es title Hi --es message "**Hello**" --es priority 4 --es channel servers`
+ * `adb shell am broadcast -n com.quikpush.android/com.quikpush.android.debug.DebugPushReceiver --es title Hi --es message "**Hello**" --es priority 4 --es channel servers`
  */
 @AndroidEntryPoint
 class DebugPushReceiver : BroadcastReceiver()

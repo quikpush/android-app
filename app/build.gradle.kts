@@ -8,9 +8,9 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
-// Push notifications need Firebase: the plugin is applied only when a google-services.json with clients for
-// com.quikpush.android and com.quikpush.android.debug has been placed in this directory (it is not committed). Without
-// it the app still builds and runs, but no device token is issued. -Pquikpush.skipFirebase builds without it anyway (CI).
+// Push notifications need Firebase: the plugin is applied only when the google-services.json of the Firebase project,
+// with the Android app com.quikpush.android, has been placed in this directory (it is not committed). Without it the app
+// still builds and runs, but no device token is issued. -Pquikpush.skipFirebase builds without it anyway (CI).
 if (file("google-services.json").exists() && !project.hasProperty("quikpush.skipFirebase"))
 {
     apply(plugin = "com.google.gms.google-services")
@@ -51,7 +51,6 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix = ".debug"
             buildConfigField("String", "PUSH_SERVER_URL", serverUrl("quikpush.debug.pushServerUrl", "http://10.0.2.2:8080"))
             buildConfigField("String", "AUTH_SERVER_URL", serverUrl("quikpush.debug.authServerUrl", "http://10.0.2.2:8081"))
         }

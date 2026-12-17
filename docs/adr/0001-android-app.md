@@ -23,8 +23,8 @@ SharedPreferences, with AGP 9.0.1, minSdk 29 and targetSdk 36.
 - Same build baseline as the other apps: AGP 9.0.1, Gradle 9.2.1, compileSdk 36.1, minSdk 29,
   targetSdk 36, version catalog. Libraries are pinned to the newest versions that compile
   against SDK 36; moving to compileSdk 37 needs AGP 9.1 or later and is a separate change.
-- Application id `com.quikpush.android`, with `.debug` for debug builds so both can be
-  installed side by side.
+- Application id `com.quikpush.android`, registered in the Firebase project `quikpush`. Debug
+  builds use the same id so they work with the same `google-services.json`.
 - Delivery through FCM only. The google-services plugin is applied only when
   `app/google-services.json` exists, so the app builds without a Firebase project. A WebSocket
   or SSE fallback for devices without Google Play services is left for later.
