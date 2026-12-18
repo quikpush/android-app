@@ -50,10 +50,22 @@ You need JDK 17 or later and the Android SDK with platform 36.1.
 
 ### Firebase
 
-Push needs a Firebase project. Download its `google-services.json` with Android apps
-`com.quikpush.android` and `com.quikpush.android.debug`, and put it in `app/`. It is not
-committed. Without it the app builds and runs, but no device token is issued and a banner
-says so. `-Pquikpush.skipFirebase` builds without it even when the file is present.
+Push needs the Firebase project `quikpush`. Download its `google-services.json`, which has the
+Android app `com.quikpush.android`, and put it in `app/`. It is not committed. Debug and
+release builds share the application id, so only one of them can be installed at a time.
+
+Without the file, debug builds still build and run, but no device token is issued and a
+banner says so. Release builds fail without it, because such an app could never receive a
+push. `-Pquikpush.skipFirebase` builds without Firebase on purpose, even when the file is
+present.
+
+CI writes the file from the repository secret `GOOGLE_SERVICES_JSON` on pushes to `main` and
+manual runs, and fails if the secret is missing. Pull requests build with
+`-Pquikpush.skipFirebase`, because GitHub does not pass secrets to forks. To set the secret:
+
+```powershell
+gh secret set GOOGLE_SERVICES_JSON --repo quikpush/android-app --body (Get-Content app\google-services.json -Raw)
+```
 
 ### Server URLs
 
@@ -63,9 +75,9 @@ emulator). Override any of them in `local.properties` or with `-P`:
 
 ```properties
 quikpush.debug.pushServerUrl=http://192.168.1.10:8080
-quikpush.debug.authServerUrl=http://192.168.1.10:8081
-quikpush.release.pushServerUrl=https://push.example.com
-quikpush.release.authServerUrl=https://auth.example.com
+quikpush.debug.authServerUrl=http://192.168.1.10:8080
+quikpush.release.pushServerUrl=https://api.example.com
+quikpush.release.authServerUrl=https://api.example.com
 ```
 
 ### Trying it without a server
@@ -74,7 +86,7 @@ Debug builds have a receiver that feeds a fake push through the same code as FCM
 string extra becomes a data key:
 
 ```bash
-adb shell am broadcast -n com.quikpush.android.debug/com.quikpush.android.debug.DebugPushReceiver \
+adb shell am broadcast -n com.quikpush.android/com.quikpush.android.debug.DebugPushReceiver \
     --es title "Disk almost full" --es message "**/var** is at 91%" --es priority 4 --es channel servers
 ```
 

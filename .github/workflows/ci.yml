@@ -1,0 +1,85 @@
+# Build, test and lint the Android app.
+#
+#   build    unit tests, Android lint and the debug and release APKs
+#   CI       one result for branch protection to require
+#
+# Firebase configuration (app/google-services.json) is not in the repository. Pushes to master and
+# manual runs write it from the GOOGLE_SERVICES_JSON secret and build with Firebase; a missing
+# secret fails the run. Pull requests build with -Pquikpush.skipFirebase, because GitHub does not
+# pass secrets to workflows triggered from forks.
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+# A new push to a pull request cancels its previous run. Runs on master always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build, test and lint
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Add Firebase configuration
+        if: github.event_name != 'pull_request'
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "::error::The GOOGLE_SERVICES_JSON secret is not set; see the Firebase section of the README."
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+
+      - name: Unit tests, lint and APKs
+        env:
+          FIREBASE_FLAG: ${{ github.event_name == 'pull_request' && '-Pquikpush.skipFirebase' || '' }}
+        run: ./gradlew --no-daemon $FIREBASE_FLAG testDebugUnitTest lintDebug assembleDebug assembleRelease
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: |
+            app/build/reports/
+            app/build/test-results/
+          if-no-files-found: ignore
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-debug
+          path: app/build/outputs/apk/debug/*.apk
+
+  ci:
+    name: CI
+    runs-on: ubuntu-24.04
+    needs: build
+    if: always()
+    steps:
+      - name: Require every job to pass
+        run: test "${{ needs.build.result }}" = "success"

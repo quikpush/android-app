@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">QuikPush</string>
+
+    <!-- Login -->
+    <string name="login_tagline">Notifications from your services, in one place.</string>
+    <string name="login_username">Username</string>
+    <string name="login_password">Password</string>
+    <string name="login_show_password">Show password</string>
+    <string name="login_hide_password">Hide password</string>
+    <string name="login_submit">Sign in</string>
+    <string name="login_error_credentials">Wrong username or password.</string>
+    <string name="login_error_server">The server could not sign you in.</string>
+    <string name="login_error_network">Could not reach the server. Check your connection.</string>
+    <string name="login_session_expired">Your session has ended. Sign in again to keep receiving messages.</string>
+
+    <!-- Message list -->
+    <string name="search_hint">Search messages</string>
+    <string name="channel_all">All</string>
+    <string name="channel_muted">Muted</string>
+    <string name="channel_muted_until">Muted until %1$s</string>
+    <string name="empty_title">No messages yet</string>
+    <string name="empty_text">Messages sent to your account appear here and as notifications.</string>
+    <string name="empty_filtered_title">Nothing found</string>
+    <string name="empty_filtered_text">No message matches this search or channel.</string>
+    <string name="banner_notifications_off">Notifications are off. Messages are still stored here.</string>
+    <string name="banner_push_unavailable">Push is not configured in this build, so no messages can arrive.</string>
+    <string name="banner_registration_failed">This device could not be registered for push.</string>
+    <string name="clear_all_title">Delete messages?</string>
+    <string name="clear_all_text">All messages on this device will be deleted.</string>
+    <string name="clear_channel_text">All messages in %1$s will be deleted.</string>
+    <plurals name="messages_deleted">
+        <item quantity="one">%1$d message deleted</item>
+        <item quantity="other">%1$d messages deleted</item>
+    </plurals>
+    <plurals name="selected_count">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <plurals name="unread_count">
+        <item quantity="one">%1$d unread message</item>
+        <item quantity="other">%1$d unread messages</item>
+    </plurals>
+    <plurals name="message_count">
+        <item quantity="one">%1$d message</item>
+        <item quantity="other">%1$d messages</item>
+    </plurals>
+
+    <!-- Message detail -->
+    <string name="delete_message_title">Delete this message?</string>
+    <string name="detail_section_details">Details</string>
+    <string name="detail_received">Received</string>
+    <string name="detail_channel">Channel</string>
+    <string name="detail_priority">Priority</string>
+    <string name="detail_id">ID</string>
+    <string name="detail_url">Link</string>
+    <string name="copied">Copied</string>
+    <string name="time_just_now">Just now</string>
+    <string name="error_no_browser">No app can open this link.</string>
+
+    <!-- Priorities -->
+    <string name="priority_min">Min</string>
+    <string name="priority_low">Low</string>
+    <string name="priority_default">Normal</string>
+    <string name="priority_high">High</string>
+    <string name="priority_urgent">Urgent</string>
+    <string name="notification_channel_description">%2$s priority messages in %1$s</string>
+
+    <!-- Actions -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_clear_all">Delete all</string>
+    <string name="action_close">Close</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_enable">Enable</string>
+    <string name="action_mark_all_read">Mark all read</string>
+    <string name="action_mark_read">Mark read</string>
+    <string name="action_mark_unread">Mark unread</string>
+    <string name="action_acknowledge">Acknowledge</string>
+    <string name="action_more">More options</string>
+    <string name="action_ok">OK</string>
+    <string name="action_open_link">Open link</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_search">Search</string>
+    <string name="action_select_all">Select all</string>
+    <string name="action_share">Share</string>
+    <string name="action_undo">Undo</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_notifications">Notifications</string>
+    <string name="settings_section_storage">Storage</string>
+    <string name="settings_section_account">Account</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_pure_black">Pure black</string>
+    <string name="settings_pure_black_summary">Black background in dark mode, easier on OLED screens</string>
+    <string name="settings_channels">Channels</string>
+    <string name="settings_channels_summary">Mute, snooze and manage channels</string>
+    <string name="settings_system_notifications">System notification settings</string>
+    <string name="settings_system_notifications_summary">Sounds, vibration and priority per channel</string>
+    <string name="settings_quiet_hours">Quiet hours</string>
+    <string name="settings_quiet_hours_summary">Notifications are silent, except urgent ones</string>
+    <string name="settings_quiet_start">Starts at</string>
+    <string name="settings_quiet_end">Ends at</string>
+    <string name="settings_retention">Keep messages</string>
+    <string name="retention_forever">Forever</string>
+    <plurals name="retention_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="settings_signed_in">Signed in</string>
+    <string name="settings_sign_out">Sign out</string>
+    <string name="sign_out_title">Sign out?</string>
+    <string name="sign_out_text">This device stops receiving messages. Messages already received stay on the device.</string>
+    <string name="settings_about_summary">Version %1$s. Free software under the AGPL 3.0. Tap to view the source.</string>
+
+    <!-- Channels -->
+    <string name="channels_empty">Channels appear here once messages arrive.</string>
+    <string name="channel_unmute">Unmute</string>
+    <string name="mute_one_hour">Mute for 1 hour</string>
+    <string name="mute_eight_hours">Mute for 8 hours</string>
+    <string name="mute_until_tomorrow">Mute until tomorrow morning</string>
+    <string name="mute_forever">Mute until turned back on</string>
+    <string name="channel_system_settings">Notification sounds and priority</string>
+    <string name="channel_delete_messages">Delete all messages</string>
+</resources>
