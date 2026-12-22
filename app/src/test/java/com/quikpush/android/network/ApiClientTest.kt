@@ -16,12 +16,15 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
+import com.quikpush.android.settings.AppSettings
 
 class ApiClientTest
 {
     private val server = MockWebServer()
     private lateinit var http: JsonHttp
     private lateinit var baseUrl: String
+
+    private val settings: AppSettings = AppSettings()
 
     @Before
     fun setUp()
@@ -41,7 +44,7 @@ class ApiClientTest
     fun loginPostsCredentialsAndReadsTheSession() = runTest {
         server.enqueue(MockResponse.Builder().code(200).body("""{"session_token":"tok","expires_at":1700000000,"extra":1}""").build())
 
-        val response: AuthApi.LoginResponse = AuthApi(http, baseUrl).login("ann", "secret")
+        val response: AuthApi.LoginResponse = AuthApi(http, settings).login("ann", "secret")
 
         val request: RecordedRequest = server.takeRequest()
         assertEquals("POST", request.method)
@@ -57,7 +60,7 @@ class ApiClientTest
 
         try
         {
-            AuthApi(http, baseUrl).login("ann", "wrong")
+            AuthApi(http, settings).login("ann", "wrong")
             fail("expected ApiException")
         }
         catch (exception: ApiException)
@@ -71,7 +74,7 @@ class ApiClientTest
     fun registerSendsBearerTokenAndDevice() = runTest {
         server.enqueue(MockResponse.Builder().code(204).build())
 
-        DeviceApi(http, baseUrl).register("session", "fcm-token")
+        DeviceApi(http, settings).register("session", "fcm-token")
 
         val request: RecordedRequest = server.takeRequest()
         assertEquals("PUT", request.method)
@@ -84,7 +87,7 @@ class ApiClientTest
     fun unregisterTreatsNotFoundAsDone() = runTest {
         server.enqueue(MockResponse.Builder().code(404).body("""{"error":"not found"}""").build())
 
-        DeviceApi(http, baseUrl).unregister("session", "fcm-token")
+        DeviceApi(http, settings).unregister("session", "fcm-token")
 
         val request: RecordedRequest = server.takeRequest()
         assertEquals("DELETE", request.method)
@@ -97,7 +100,7 @@ class ApiClientTest
 
         try
         {
-            DeviceApi(http, baseUrl).register("session", "fcm-token")
+            DeviceApi(http, settings).register("session", "fcm-token")
             fail("expected ApiException")
         }
         catch (exception: ApiException)

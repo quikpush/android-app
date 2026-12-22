@@ -4,6 +4,8 @@
 
 package com.quikpush.android.settings
 
+import com.quikpush.android.BuildConfig
+
 /**
  * @brief Theme choice. Stored by [value].
  */
@@ -20,6 +22,14 @@ enum class ThemeMode(val value: Int)
 }
 
 /**
+ * @brief Settings related to Urls.
+ */
+data class Urls(
+    val pushServer: String = BuildConfig.PUSH_SERVER_URL,
+    val authServer: String = BuildConfig.AUTH_SERVER_URL
+)
+
+/**
  * @brief User settings.
  * @param themeMode Light, dark or follow the system.
  * @param pureBlack Use a black background in dark mode (OLED).
@@ -30,7 +40,9 @@ data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val pureBlack: Boolean = false,
     val quietHours: QuietHours = QuietHours(),
-    val retentionDays: Int = DEFAULT_RETENTION_DAYS
+    val retentionDays: Int = DEFAULT_RETENTION_DAYS,
+    val debugServer: Boolean = false,
+    val urls: Urls = Urls()
 )
 {
     companion object

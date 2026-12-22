@@ -22,6 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Adb
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Contrast
 import androidx.compose.material.icons.filled.DarkMode
@@ -168,6 +169,19 @@ fun SettingsScreen(onBack: () -> Unit, onOpenChannels: () -> Unit, viewModel: Se
             Section(stringResource(R.string.settings_section_about)) {
                 ClickItem(Icons.Default.Info, stringResource(R.string.app_name), stringResource(R.string.settings_about_summary, BuildConfig.VERSION_NAME)) {
                     Share.openUrl(context, SOURCE_URL)
+                }
+            }
+
+            if (BuildConfig.DEBUG) {
+                Section(stringResource(R.string.settings_section_debug)){
+                    SwitchItem(
+                        icon = Icons.Default.Adb,
+                        title = stringResource(R.string.settings_debug_active),
+                        summary = stringResource(R.string.settings_debug_summary),
+                        checked = settings.debugServer,
+                        enabled = true,
+                        onCheckedChange = {viewModel.setDebugServer(it) }
+                    )
                 }
             }
         }

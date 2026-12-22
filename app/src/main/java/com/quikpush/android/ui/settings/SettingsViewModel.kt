@@ -64,4 +64,9 @@ class SettingsViewModel @Inject constructor(
             publisher.dismissAll()
         }
     }
+
+    fun setDebugServer(enabled: Boolean)
+    {
+        viewModelScope.launch { settingsRepository.setDebugServer(enabled) }
+    }
 }

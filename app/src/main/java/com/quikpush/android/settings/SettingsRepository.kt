@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.quikpush.android.BuildConfig
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -56,6 +57,11 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
         dataStore.edit { it[RETENTION_DAYS] = days.coerceAtLeast(0) }
     }
 
+    suspend fun setDebugServer(enabled: Boolean)
+    {
+        dataStore.edit { it[DEBUG_SERVER] = enabled }
+    }
+
     private fun toSettings(preferences: Preferences): AppSettings
     {
         return AppSettings(
@@ -66,7 +72,20 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
                 startMinute = preferences[QUIET_START] ?: QuietHours.DEFAULT_START,
                 endMinute = preferences[QUIET_END] ?: QuietHours.DEFAULT_END
             ),
-            retentionDays = preferences[RETENTION_DAYS] ?: AppSettings.DEFAULT_RETENTION_DAYS
+            retentionDays = preferences[RETENTION_DAYS] ?: AppSettings.DEFAULT_RETENTION_DAYS,
+            debugServer = preferences[DEBUG_SERVER] ?: false,
+            urls = Urls(
+                pushServer = if(preferences[DEBUG_SERVER] ?: false) {
+                    "http://10.0.0.154:8080"
+                } else {
+                    BuildConfig.PUSH_SERVER_URL
+                },
+                authServer = if(preferences[DEBUG_SERVER] ?: false) {
+                    "http://10.0.0.154:8080"
+                } else {
+                    BuildConfig.AUTH_SERVER_URL
+                }
+            )
         )
     }
 
@@ -78,5 +97,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
         val QUIET_START: Preferences.Key<Int> = intPreferencesKey("quiet_start")
         val QUIET_END: Preferences.Key<Int> = intPreferencesKey("quiet_end")
         val RETENTION_DAYS: Preferences.Key<Int> = intPreferencesKey("retention_days")
+
+        val DEBUG_SERVER: Preferences.Key<Boolean> = booleanPreferencesKey("debug_server_enabled")
     }
 }
