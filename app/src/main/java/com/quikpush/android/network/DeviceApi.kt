@@ -4,6 +4,8 @@
 
 package com.quikpush.android.network
 
+import android.content.Context
+import android.provider.Settings
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import com.quikpush.android.settings.AppSettings
@@ -13,15 +15,21 @@ import com.quikpush.android.settings.AppSettings
  * @param http JSON HTTP helper.
  * @param settings Application settings.
  */
-class DeviceApi(private val http: JsonHttp, private val settings: suspend () -> AppSettings)
+class DeviceApi(private val context: Context, private val http: JsonHttp, private val settings: suspend () -> AppSettings)
 {
+    fun getDeviceName() : String?
+    {
+        val deviceName = Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME)
+        return deviceName
+    }
+
     /**
-     * @brief Registers or refreshes this device's FCM token for the signed in user. Called at every app start so the
+     * @brief Registers or refreshes this device's FCM token for the signed-in user. Called at every app start so the
      * server does not expire the device.
      */
     suspend fun register(sessionToken: String, deviceToken: String)
     {
-        http.send("PUT", "${settings().urls.pushServer}/v1/devices", sessionToken, http.json.encodeToString(DeviceBody(deviceToken, PLATFORM)))
+        http.send("PUT", "${settings().urls.pushServer}/v1/devices", sessionToken, http.json.encodeToString(DeviceBody(getDeviceName(), deviceToken, PLATFORM)))
     }
 
     /**
@@ -31,7 +39,7 @@ class DeviceApi(private val http: JsonHttp, private val settings: suspend () -> 
     {
         try
         {
-            http.send("DELETE", "${settings().urls.pushServer}/v1/devices", sessionToken, http.json.encodeToString(DeviceBody(deviceToken, null)))
+            http.send("DELETE", "${settings().urls.pushServer}/v1/devices", sessionToken, http.json.encodeToString(DeviceBody(getDeviceName(), deviceToken, null)))
         }
         catch (exception: ApiException)
         {
@@ -44,6 +52,7 @@ class DeviceApi(private val http: JsonHttp, private val settings: suspend () -> 
 
     @Serializable
     private data class DeviceBody(
+        @SerialName("device_name") val deviceName: String?,
         @SerialName("device_token") val deviceToken: String,
         val platform: String?
     )
