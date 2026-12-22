@@ -67,7 +67,7 @@ object AppModule
 
     @Provides
     @Singleton
-    fun provideDeviceApi(http: JsonHttp): DeviceApi = DeviceApi(http, BuildConfig.PUSH_SERVER_URL)
+    fun provideDeviceApi(@ApplicationContext context: Context, http: JsonHttp): DeviceApi = DeviceApi(context, http, BuildConfig.PUSH_SERVER_URL)
 
     @Provides
     @Singleton
