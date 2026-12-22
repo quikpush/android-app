@@ -63,8 +63,8 @@ android {
 
     buildTypes {
         debug {
-            buildConfigField("String", "PUSH_SERVER_URL", serverUrl("quikpush.debug.pushServerUrl", "http://10.0.2.2:8080"))
-            buildConfigField("String", "AUTH_SERVER_URL", serverUrl("quikpush.debug.authServerUrl", "http://10.0.2.2:8081"))
+            buildConfigField("String", "PUSH_SERVER_URL", serverUrl("quikpush.debug.pushServerUrl", "https://api.quikpu.sh"))
+            buildConfigField("String", "AUTH_SERVER_URL", serverUrl("quikpush.debug.authServerUrl", "https://api.quikpu.sh"))
         }
         release {
             isMinifyEnabled = false

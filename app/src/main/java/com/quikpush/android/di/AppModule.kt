@@ -6,12 +6,12 @@ package com.quikpush.android.di
 
 import android.content.Context
 import androidx.room.Room
-import com.quikpush.android.BuildConfig
 import com.quikpush.android.data.db.AppDatabase
 import com.quikpush.android.data.db.MessageDao
 import com.quikpush.android.network.AuthApi
 import com.quikpush.android.network.DeviceApi
 import com.quikpush.android.network.JsonHttp
+import com.quikpush.android.settings.SettingsRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -63,11 +63,11 @@ object AppModule
 
     @Provides
     @Singleton
-    fun provideAuthApi(http: JsonHttp): AuthApi = AuthApi(http, BuildConfig.AUTH_SERVER_URL)
+    fun provideAuthApi(http: JsonHttp, settings: SettingsRepository): AuthApi = AuthApi(http) { settings.current() }
 
     @Provides
     @Singleton
-    fun provideDeviceApi(@ApplicationContext context: Context, http: JsonHttp): DeviceApi = DeviceApi(context, http, BuildConfig.PUSH_SERVER_URL)
+    fun provideDeviceApi(@ApplicationContext context: Context, http: JsonHttp, settings: SettingsRepository): DeviceApi = DeviceApi(context, http) { settings.current() }
 
     @Provides
     @Singleton
