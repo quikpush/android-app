@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -48,6 +50,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerState
 import androidx.compose.material3.TopAppBar
@@ -64,6 +67,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -72,6 +76,7 @@ import com.quikpush.android.R
 import com.quikpush.android.settings.AppSettings
 import com.quikpush.android.settings.QuietHours
 import com.quikpush.android.settings.ThemeMode
+import com.quikpush.android.settings.Urls
 import com.quikpush.android.util.Share
 import com.quikpush.android.util.TimeFormat
 
@@ -182,6 +187,10 @@ fun SettingsScreen(onBack: () -> Unit, onOpenChannels: () -> Unit, viewModel: Se
                         enabled = true,
                         onCheckedChange = {viewModel.setDebugServer(it) }
                     )
+                    if (settings.debugServer)
+                    {
+                        InputItem(Icons.Default.Info, "", "", settings.urls.debugServerUrl, { Urls.normalize(it) != null }, viewModel::setDebugServerUrl)
+                    }
                 }
             }
         }
@@ -292,6 +301,35 @@ private fun SwitchItem(icon: ImageVector, title: String, summary: String, checke
         trailingContent = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
         colors = itemColors(),
         modifier = Modifier.selectable(selected = checked, enabled = enabled, role = Role.Switch, onClick = { onCheckedChange(!checked) })
+    )
+}
+
+@Composable
+private fun InputItem(icon: ImageVector, title: String, summary: String, initialValue: String, isValid: (String) -> Boolean, onSubmit: (String) -> Unit)
+{
+    var text: String by remember(initialValue) { mutableStateOf(initialValue) }
+
+    ListItem(
+        headlineContent = { Text(title) },
+        supportingContent = { Text(summary) },
+        leadingContent = { Icon(icon, contentDescription = null) },
+        trailingContent = {
+            TextField(
+                value = text,
+                onValueChange = { text = it },
+                isError = !isValid(text),
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = {
+                    if (isValid(text))
+                    {
+                        onSubmit(text)
+                        defaultKeyboardAction(ImeAction.Done)
+                    }
+                })
+            )
+        },
+        colors = itemColors()
     )
 }
 

@@ -41,7 +41,7 @@ class SessionRepository @Inject constructor(
     private val _sessionExpired = MutableStateFlow(false)
 
     /**
-     * @brief The signed in username, or null.
+     * @brief The signed-in username, or null.
      */
     val username: Flow<String?> = store.username
 

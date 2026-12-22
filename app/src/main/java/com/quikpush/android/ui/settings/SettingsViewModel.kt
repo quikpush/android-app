@@ -57,6 +57,11 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    fun setDebugServerUrl(url: String)
+    {
+        viewModelScope.launch { settingsRepository.setDebugServerUrl(url) }
+    }
+
     fun logout()
     {
         viewModelScope.launch {
