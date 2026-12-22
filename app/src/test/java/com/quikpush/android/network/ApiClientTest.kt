@@ -17,6 +17,7 @@ import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
 import com.quikpush.android.settings.AppSettings
+import com.quikpush.android.settings.Urls
 
 class ApiClientTest
 {
@@ -24,7 +25,7 @@ class ApiClientTest
     private lateinit var http: JsonHttp
     private lateinit var baseUrl: String
 
-    private val settings: AppSettings = AppSettings()
+    private val settings: suspend () -> AppSettings = { AppSettings(urls = Urls(pushServer = baseUrl, authServer = baseUrl)) }
 
     @Before
     fun setUp()
