@@ -10,7 +10,9 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.quikpush.android.BuildConfig
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -56,6 +58,18 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
         dataStore.edit { it[RETENTION_DAYS] = days.coerceAtLeast(0) }
     }
 
+    suspend fun setDebugServer(enabled: Boolean)
+    {
+        dataStore.edit { it[DEBUG_SERVER] = enabled }
+    }
+
+    suspend fun setDebugServerUrl(url: String)
+    {
+        // An invalid URL would make every request throw, also at app start.
+        val normalized: String = Urls.normalize(url) ?: return
+        dataStore.edit { it[DEBUG_SERVER_URL] = normalized }
+    }
+
     private fun toSettings(preferences: Preferences): AppSettings
     {
         return AppSettings(
@@ -66,7 +80,21 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
                 startMinute = preferences[QUIET_START] ?: QuietHours.DEFAULT_START,
                 endMinute = preferences[QUIET_END] ?: QuietHours.DEFAULT_END
             ),
-            retentionDays = preferences[RETENTION_DAYS] ?: AppSettings.DEFAULT_RETENTION_DAYS
+            retentionDays = preferences[RETENTION_DAYS] ?: AppSettings.DEFAULT_RETENTION_DAYS,
+            debugServer = preferences[DEBUG_SERVER] ?: false,
+            urls = Urls(
+                pushServer = if(preferences[DEBUG_SERVER] ?: false) {
+                    preferences[DEBUG_SERVER_URL] ?: Urls.DEFAULT_DEBUG_URL
+                } else {
+                    BuildConfig.PUSH_SERVER_URL
+                },
+                authServer = if(preferences[DEBUG_SERVER] ?: false) {
+                    preferences[DEBUG_SERVER_URL] ?: Urls.DEFAULT_DEBUG_URL
+                } else {
+                    BuildConfig.AUTH_SERVER_URL
+                },
+                debugServerUrl = preferences[DEBUG_SERVER_URL] ?: Urls.DEFAULT_DEBUG_URL
+            )
         )
     }
 
@@ -78,5 +106,9 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
         val QUIET_START: Preferences.Key<Int> = intPreferencesKey("quiet_start")
         val QUIET_END: Preferences.Key<Int> = intPreferencesKey("quiet_end")
         val RETENTION_DAYS: Preferences.Key<Int> = intPreferencesKey("retention_days")
+
+        val DEBUG_SERVER: Preferences.Key<Boolean> = booleanPreferencesKey("debug_server_enabled")
+
+        val DEBUG_SERVER_URL: Preferences.Key<String> = stringPreferencesKey("debug_server_url")
     }
 }

@@ -6,13 +6,15 @@ package com.quikpush.android.network
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import com.quikpush.android.settings.AppSettings
+import com.quikpush.android.settings.SettingsRepository
 
 /**
  * @brief Client of the auth service login contract defined in ADR 0003.
  * @param http JSON HTTP helper.
- * @param baseUrl Auth service base URL without a trailing slash.
+ * @param settings Application settings.
  */
-class AuthApi(private val http: JsonHttp, private val baseUrl: String)
+class AuthApi(private val http: JsonHttp, private val settings: suspend () -> AppSettings)
 {
     /**
      * @brief Exchanges a username and password for a session token.
@@ -22,7 +24,7 @@ class AuthApi(private val http: JsonHttp, private val baseUrl: String)
     suspend fun login(username: String, password: String): LoginResponse
     {
         val body: String = http.json.encodeToString(LoginRequest(username, password))
-        val text: String = http.send("POST", "$baseUrl/v1/auth/login", null, body)
+        val text: String = http.send("POST", "${settings().urls.authServer}/v1/auth/login", null, body)
         return http.json.decodeFromString<LoginResponse>(text)
     }
 
@@ -31,7 +33,7 @@ class AuthApi(private val http: JsonHttp, private val baseUrl: String)
      */
     suspend fun logout(sessionToken: String)
     {
-        http.send("POST", "$baseUrl/v1/auth/logout", sessionToken, "")
+        http.send("POST", "${settings().urls.authServer}/v1/auth/logout", sessionToken, "")
     }
 
     @Serializable

@@ -4,6 +4,9 @@
 
 package com.quikpush.android.settings
 
+import com.quikpush.android.BuildConfig
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+
 /**
  * @brief Theme choice. Stored by [value].
  */
@@ -20,6 +23,27 @@ enum class ThemeMode(val value: Int)
 }
 
 /**
+ * @brief Settings related to Urls.
+ */
+data class Urls(
+    val pushServer: String = BuildConfig.PUSH_SERVER_URL,
+    val authServer: String = BuildConfig.AUTH_SERVER_URL,
+    val debugServerUrl: String = DEFAULT_DEBUG_URL
+)
+{
+    companion object
+    {
+        const val DEFAULT_DEBUG_URL: String = "http://10.0.0.1:8080"
+
+        /**
+         * @brief Trims a server URL typed by the user.
+         * @return The URL without trailing slashes, or null when it is not a valid http(s) URL.
+         */
+        fun normalize(url: String): String? = url.trim().trimEnd('/').takeIf { it.toHttpUrlOrNull() != null }
+    }
+}
+
+/**
  * @brief User settings.
  * @param themeMode Light, dark or follow the system.
  * @param pureBlack Use a black background in dark mode (OLED).
@@ -30,7 +54,9 @@ data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val pureBlack: Boolean = false,
     val quietHours: QuietHours = QuietHours(),
-    val retentionDays: Int = DEFAULT_RETENTION_DAYS
+    val retentionDays: Int = DEFAULT_RETENTION_DAYS,
+    val debugServer: Boolean = false,
+    val urls: Urls = Urls()
 )
 {
     companion object

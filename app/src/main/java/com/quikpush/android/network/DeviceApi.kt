@@ -6,13 +6,14 @@ package com.quikpush.android.network
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import com.quikpush.android.settings.AppSettings
 
 /**
  * @brief Client of the push server device API (push-server README, `/v1/devices`).
  * @param http JSON HTTP helper.
- * @param baseUrl Push server base URL without a trailing slash.
+ * @param settings Application settings.
  */
-class DeviceApi(private val http: JsonHttp, private val baseUrl: String)
+class DeviceApi(private val http: JsonHttp, private val settings: suspend () -> AppSettings)
 {
     /**
      * @brief Registers or refreshes this device's FCM token for the signed in user. Called at every app start so the
@@ -20,7 +21,7 @@ class DeviceApi(private val http: JsonHttp, private val baseUrl: String)
      */
     suspend fun register(sessionToken: String, deviceToken: String)
     {
-        http.send("PUT", "$baseUrl/v1/devices", sessionToken, http.json.encodeToString(DeviceBody(deviceToken, PLATFORM)))
+        http.send("PUT", "${settings().urls.pushServer}/v1/devices", sessionToken, http.json.encodeToString(DeviceBody(deviceToken, PLATFORM)))
     }
 
     /**
@@ -30,7 +31,7 @@ class DeviceApi(private val http: JsonHttp, private val baseUrl: String)
     {
         try
         {
-            http.send("DELETE", "$baseUrl/v1/devices", sessionToken, http.json.encodeToString(DeviceBody(deviceToken, null)))
+            http.send("DELETE", "${settings().urls.pushServer}/v1/devices", sessionToken, http.json.encodeToString(DeviceBody(deviceToken, null)))
         }
         catch (exception: ApiException)
         {
