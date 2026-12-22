@@ -16,7 +16,7 @@ import kotlinx.serialization.Serializable
  */
 class DeviceApi(private val context: Context, private val http: JsonHttp, private val baseUrl: String)
 {
-    fun getDeviceName() : String
+    fun getDeviceName() : String?
     {
         val deviceName = Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME)
         return deviceName
@@ -51,7 +51,7 @@ class DeviceApi(private val context: Context, private val http: JsonHttp, privat
 
     @Serializable
     private data class DeviceBody(
-        @SerialName("device_name") val deviceName: String,
+        @SerialName("device_name") val deviceName: String?,
         @SerialName("device_token") val deviceToken: String,
         val platform: String?
     )

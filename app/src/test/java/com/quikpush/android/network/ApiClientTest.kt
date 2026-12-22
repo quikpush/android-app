@@ -4,6 +4,8 @@
 
 package com.quikpush.android.network
 
+import android.content.Context
+import android.content.ContextWrapper
 import kotlinx.coroutines.test.runTest
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
@@ -20,6 +22,7 @@ import org.junit.Test
 class ApiClientTest
 {
     private val server = MockWebServer()
+    private val context: Context = ContextWrapper(null)
     private lateinit var http: JsonHttp
     private lateinit var baseUrl: String
 
@@ -71,7 +74,7 @@ class ApiClientTest
     fun registerSendsBearerTokenAndDevice() = runTest {
         server.enqueue(MockResponse.Builder().code(204).build())
 
-        DeviceApi(http, baseUrl).register("session", "fcm-token")
+        DeviceApi(context, http, baseUrl).register("session", "fcm-token")
 
         val request: RecordedRequest = server.takeRequest()
         assertEquals("PUT", request.method)
@@ -84,7 +87,7 @@ class ApiClientTest
     fun unregisterTreatsNotFoundAsDone() = runTest {
         server.enqueue(MockResponse.Builder().code(404).body("""{"error":"not found"}""").build())
 
-        DeviceApi(http, baseUrl).unregister("session", "fcm-token")
+        DeviceApi(context, http, baseUrl).unregister("session", "fcm-token")
 
         val request: RecordedRequest = server.takeRequest()
         assertEquals("DELETE", request.method)
@@ -97,7 +100,7 @@ class ApiClientTest
 
         try
         {
-            DeviceApi(http, baseUrl).register("session", "fcm-token")
+            DeviceApi(context, http, baseUrl).register("session", "fcm-token")
             fail("expected ApiException")
         }
         catch (exception: ApiException)
